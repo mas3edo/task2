@@ -53,7 +53,7 @@ export default function ServerClinnt() {
       category="T-shirt"
       taxNote="This price is exclusive of taxes."
       description={
-        "Lorem ipsum dolor sit, consectetuer adipiscing elit, sed diam nonummy Lorem ipsum dolor sit amet, diam nonummy"
+        "Soft, breathable cotton with a bit of stretch, made to keep up with busy kids all day. Easy to wash and keeps its shape."
       }
       iconColor="#BE968E"
       typeOptions={["Cotton", "Polyester", "Silk"]}

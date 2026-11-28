@@ -17,7 +17,7 @@ export default function RatingsSection() {
         <h2 className="text-xl font-bold text-gray-900 relative inline-block">
           Rating & Reviews
           {/* الخط الصغير اللي تحت الكلمة */}
-          <span className="absolute -bottom-2 left-0 w-1/3 h-1 bg-[#C08B84] rounded-full"></span>
+          <span className="absolute -bottom-2 left-0 w-1/3 h-1 bg-primary rounded-full"></span>
         </h2>
       </div>
 
@@ -37,7 +37,7 @@ export default function RatingsSection() {
               {/* النجمة والرقم */}
               <div className="flex items-center gap-1 min-w-7.5">
                 <svg
-                  className="w-4 h-4 text-[#C08B84] fill-current"
+                  className="w-4 h-4 text-primary fill-current"
                   viewBox="0 0 24 24"
                 >
                   <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
@@ -50,7 +50,7 @@ export default function RatingsSection() {
               {/* شريط التقدم */}
               <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#C08B84] rounded-full"
+                  className="h-full bg-primary rounded-full"
                   style={{ width: `${item.percentage}%` }}
                 ></div>
               </div>
@@ -68,7 +68,7 @@ export default function RatingsSection() {
           <p className="text-gray-500 text-sm mb-1">Total Reviews</p>
           <h3 className="text-5xl font-bold text-black mb-6">3.0K</h3>
 
-          <button className="bg-[#C08B84] text-white px-6 py-3 rounded-xl shadow-md hover:bg-[#a87670] transition-colors flex items-center justify-center gap-2 w-full lg:w-auto text-sm font-semibold">
+          <button className="bg-primary text-white px-6 py-3 rounded-xl shadow-md hover:bg-primary-deep transition-colors flex items-center justify-center gap-2 w-full lg:w-auto text-sm font-semibold">
             Add Comment
             <span className="bg-white/20 rounded-full p-1 w-5 h-5 flex items-center justify-center">
               {/* أيقونة النقاط الثلاثة */}

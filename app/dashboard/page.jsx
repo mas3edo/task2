@@ -30,8 +30,8 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#F9F9F9]">
-        <div className="text-[#C08B84] font-bold text-xl animate-pulse">
+      <div className="flex h-screen items-center justify-center bg-cream">
+        <div className="text-primary font-bold text-xl animate-pulse">
           {t("common.loading")}
         </div>
       </div>
@@ -39,13 +39,13 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F9F9F9] p-6 flex justify-center items-center font-sans">
+    <div className="min-h-screen bg-cream p-6 flex justify-center items-center font-sans">
       <div className="bg-white rounded-[2rem] shadow-sm border border-gray-100 w-full max-w-4xl overflow-hidden flex flex-col md:flex-row min-h-[500px]">
         {/* Sidebar */}
-        <div className="bg-[#F4EBEA] p-10 flex flex-col items-center md:w-1/3 text-center border-b md:border-b-0 md:border-r border-gray-100">
+        <div className="bg-primary-tint p-10 flex flex-col items-center md:w-1/3 text-center border-b md:border-b-0 md:border-r border-gray-100">
           {/* Profile Image */}
           <div className="w-32 h-32 bg-white rounded-full p-2 mb-4 shadow-sm mx-auto">
-            <div className="w-full h-full bg-gray-100 rounded-full flex items-center justify-center text-[#C08B84]">
+            <div className="w-full h-full bg-gray-100 rounded-full flex items-center justify-center text-primary">
               <svg
                 className="w-16 h-16"
                 fill="currentColor"
@@ -56,14 +56,14 @@ export default function Dashboard() {
             </div>
           </div>
           <h2 className="text-xl font-bold text-gray-800">{user.name}</h2>
-          <p className="text-[#C08B84] text-sm font-medium mb-8">
+          <p className="text-primary text-sm font-medium mb-8">
             {t("dashboard.premiumMember")}
           </p>
 
           {/* --- NEW: Home Button --- */}
           <Link
             href="/Home"
-            className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-white text-gray-600 font-bold shadow-sm border border-transparent hover:border-[#C08B84] hover:text-[#C08B84] transition-all transform hover:scale-105"
+            className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-white text-gray-600 font-bold shadow-sm border border-transparent hover:border-primary hover:text-primary transition-all transform hover:scale-105"
           >
             <svg
               className="w-5 h-5"
@@ -95,7 +95,7 @@ export default function Dashboard() {
                   {t("dashboard.subtitle")}
                 </p>
               </div>
-              <button className="p-3 rounded-xl border border-gray-200 text-gray-400 hover:text-[#C08B84] hover:border-[#C08B84] transition-all">
+              <button className="p-3 rounded-xl border border-gray-200 text-gray-400 hover:text-primary hover:border-primary transition-all">
                 <svg
                   className="w-6 h-6"
                   fill="none"
@@ -114,27 +114,27 @@ export default function Dashboard() {
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-4 mb-10">
-              <div className="p-4 border border-gray-100 rounded-2xl text-center hover:border-[#C08B84] transition-all cursor-pointer group bg-white">
+              <div className="p-4 border border-gray-100 rounded-2xl text-center hover:border-primary transition-all cursor-pointer group bg-white">
                 <p className="text-gray-400 text-xs mb-1 uppercase tracking-wider font-semibold">
                   {t("dashboard.stats.orders")}
                 </p>
-                <p className="text-2xl font-bold text-gray-800 group-hover:text-[#C08B84]">
+                <p className="text-2xl font-bold text-gray-800 group-hover:text-primary">
                   12
                 </p>
               </div>
-              <div className="p-4 border border-gray-100 rounded-2xl text-center hover:border-[#C08B84] transition-all cursor-pointer group bg-white">
+              <div className="p-4 border border-gray-100 rounded-2xl text-center hover:border-primary transition-all cursor-pointer group bg-white">
                 <p className="text-gray-400 text-xs mb-1 uppercase tracking-wider font-semibold">
                   {t("dashboard.stats.wishlist")}
                 </p>
-                <p className="text-2xl font-bold text-gray-800 group-hover:text-[#C08B84]">
+                <p className="text-2xl font-bold text-gray-800 group-hover:text-primary">
                   5
                 </p>
               </div>
-              <div className="p-4 border border-gray-100 rounded-2xl text-center hover:border-[#C08B84] transition-all cursor-pointer group bg-white">
+              <div className="p-4 border border-gray-100 rounded-2xl text-center hover:border-primary transition-all cursor-pointer group bg-white">
                 <p className="text-gray-400 text-xs mb-1 uppercase tracking-wider font-semibold">
                   {t("dashboard.stats.balance")}
                 </p>
-                <p className="text-2xl font-bold text-gray-800 group-hover:text-[#C08B84]">
+                <p className="text-2xl font-bold text-gray-800 group-hover:text-primary">
                   $240
                 </p>
               </div>
@@ -167,7 +167,7 @@ export default function Dashboard() {
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-3 bg-[#C08B84] text-white px-10 py-4 rounded-xl font-bold shadow-lg shadow-[#C08B84]/30 hover:bg-[#a87670] transition-all transform hover:scale-105"
+              className="flex items-center gap-3 bg-primary text-white px-10 py-4 rounded-xl font-bold shadow-lg shadow-primary/30 hover:bg-primary-deep transition-all transform hover:scale-105"
             >
               <span>{t("dashboard.logout")}</span>
               <svg

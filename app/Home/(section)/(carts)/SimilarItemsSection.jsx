@@ -83,7 +83,7 @@ export default function SimilarItemsSection() {
         <h2 className="text-2xl font-bold text-gray-900 relative inline-block">
           Similar Items
           {/* الخط الصغير اللي تحت العنوان */}
-          <span className="absolute -bottom-2 left-0 w-12 h-1 bg-[#C08B84] rounded-full"></span>
+          <span className="absolute -bottom-2 left-0 w-12 h-1 bg-primary rounded-full"></span>
         </h2>
       </div>
 

@@ -88,7 +88,7 @@ export default function ProductDetails({
                 onClick={prevImage}
                 disabled={isFirst}
                 className={
-                  "absolute left-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#C08B84]/70 text-white " +
+                  "absolute left-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-primary/70 text-white " +
                   (isFirst
                     ? "opacity-50 cursor-not-allowed"
                     : "hover:bg-zinc-500/60")
@@ -106,10 +106,10 @@ export default function ProductDetails({
                 onClick={nextImage}
                 disabled={isLast}
                 className={
-                  "absolute right-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#C08B84]/70 text-white " +
+                  "absolute right-4 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-primary/70 text-white " +
                   (isLast
                     ? "opacity-50 cursor-not-allowed"
-                    : "hover:bg-[#a87670]")
+                    : "hover:bg-primary-deep")
                 }
               >
                 <Icon
@@ -137,7 +137,7 @@ export default function ProductDetails({
                     className={
                       "relative overflow-hidden rounded-2xl bg-zinc-100 " +
                       (isSelected
-                        ? "ring-2 ring-[#C08B84]"
+                        ? "ring-2 ring-primary"
                         : "ring-1 ring-zinc-200")
                     }
                     aria-label={`Select ${img.name}`}
@@ -251,7 +251,7 @@ export default function ProductDetails({
           {/* Right: Details */}
           <div className="pt-1">
             <div className="flex items-start justify-between gap-4">
-              <span className="inline-flex rounded-full border border-[#C08B84]/30 bg-white px-3 py-1 text-xs font-semibold text-[#C08B84]">
+              <span className="inline-flex rounded-full border border-primary/30 bg-white px-3 py-1 text-xs font-semibold text-primary">
                 {category}
               </span>
 
@@ -309,7 +309,7 @@ export default function ProductDetails({
                   <select
                     value={type}
                     onChange={(e) => setType(e.target.value)}
-                    className="w-full appearance-none rounded-[10px] border border-gray-200 bg-white px-6 py-4 text-base  text-black focus:border-[#C08B84] focus:outline-none cursor-pointer"
+                    className="w-full appearance-none rounded-[10px] border border-gray-200 bg-white px-6 py-4 text-base  text-black focus:border-primary focus:outline-none cursor-pointer"
                   >
                     {typeOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -347,7 +347,7 @@ export default function ProductDetails({
                   <select
                     value={size}
                     onChange={(e) => setSize(e.target.value)}
-                    className="w-full appearance-none rounded-[10px] border border-gray-200 bg-white px-6 py-4 text-base  text-black focus:border-[#C08B84] focus:outline-none cursor-pointer"
+                    className="w-full appearance-none rounded-[10px] border border-gray-200 bg-white px-6 py-4 text-base  text-black focus:border-primary focus:outline-none cursor-pointer"
                   >
                     {sizeOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -457,7 +457,7 @@ export default function ProductDetails({
 
                 <button
                   type="button"
-                  className="ml-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#C08B84] px-10 text-sm font-semibold text-white shadow-lg shadow-[#C08B84]/20 hover:bg-[#a87670]"
+                  className="ml-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-10 text-sm font-semibold text-white shadow-lg shadow-primary/20 hover:bg-primary-deep"
                 >
                   <span>Add To Cart</span>
                   <Icon

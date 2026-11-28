@@ -81,7 +81,7 @@ export default function SimilarItemsCarousel({ products = [] }) {
             className="min-w-[280px] max-w-[280px] flex-shrink-0 snap-start group cursor-pointer bg-white rounded-2xl p-3 hover:shadow-lg transition-all duration-300 border border-transparent hover:border-gray-100"
           >
             {/* صورة المنتج */}
-            <div className="relative aspect-square w-full rounded-xl bg-[#F9F9F9] overflow-hidden mb-4">
+            <div className="relative aspect-square w-full rounded-xl bg-cream overflow-hidden mb-4">
               <Image
                 src={item.image}
                 alt={item.title}
@@ -98,10 +98,10 @@ export default function SimilarItemsCarousel({ products = [] }) {
 
               {/* أيقونات التفاعل */}
               <div className="absolute top-3 right-3 flex gap-2">
-                <button className="bg-white p-2 rounded-xl shadow-sm hover:text-[#C08B84] text-gray-400 transition-colors border border-gray-100">
+                <button className="bg-white p-2 rounded-xl shadow-sm hover:text-primary text-gray-400 transition-colors border border-gray-100">
                   <Icon icon="ph:bag-simple" className="w-4 h-4" />
                 </button>
-                <button className="bg-white p-2 rounded-xl shadow-sm hover:text-[#C08B84] text-gray-400 transition-colors border border-gray-100">
+                <button className="bg-white p-2 rounded-xl shadow-sm hover:text-primary text-gray-400 transition-colors border border-gray-100">
                   <Icon icon="ph:heart" className="w-4 h-4" />
                 </button>
               </div>
@@ -114,7 +114,7 @@ export default function SimilarItemsCarousel({ products = [] }) {
                 <div className="flex items-center gap-1">
                   <Icon
                     icon="ph:star-fill"
-                    className="text-[#C08B84] w-3 h-3"
+                    className="text-primary w-3 h-3"
                   />
                   <span className="text-gray-900 font-bold">{item.rating}</span>
                   <span>({item.reviews})</span>
@@ -166,7 +166,7 @@ export default function SimilarItemsCarousel({ products = [] }) {
           className={
             "w-10 h-10 rounded-full flex items-center justify-center transition-all " +
             (canScrollLeft
-              ? "bg-[#C08B84] text-white shadow-lg shadow-[#C08B84]/30 hover:bg-[#a87670]"
+              ? "bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary-deep"
               : "bg-white text-gray-400 border border-gray-200 shadow-sm cursor-not-allowed")
           }
         >
@@ -178,7 +178,7 @@ export default function SimilarItemsCarousel({ products = [] }) {
           className={
             "w-10 h-10 rounded-full flex items-center justify-center transition-all " +
             (canScrollRight
-              ? "bg-[#C08B84] text-white shadow-lg shadow-[#C08B84]/30 hover:bg-[#a87670]"
+              ? "bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary-deep"
               : "bg-white text-gray-400 border border-gray-200 shadow-sm cursor-not-allowed")
           }
         >

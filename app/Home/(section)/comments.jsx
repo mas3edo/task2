@@ -8,28 +8,28 @@ export default function CommentsList() {
       name: "Alex Daewn",
       date: "4 months ago",
       rating: 4,
-      text: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy dolor sit Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed",
+      text: "The fabric is so soft and the sizes fit my kids perfectly. Shipping was faster than expected and the packaging was lovely.",
     },
     {
       id: 2,
       name: "Alex Daewn",
       date: "4 months ago",
       rating: 5,
-      text: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy dolor sit Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed",
+      text: "Bought three outfits for my daughter and she refuses to take them off. Great quality for the price, will order again.",
     },
     {
       id: 3,
       name: "Alex Daewn",
       date: "4 months ago",
       rating: 5,
-      text: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy dolor sit Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed",
+      text: "Customer support helped me swap a size with zero hassle. The clothes wash well and keep their color.",
     },
     {
       id: 4,
       name: "Alex Daewn",
       date: "4 months ago",
       rating: 5,
-      text: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy dolor sit Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed",
+      text: "My go-to store for kids' basics now. The cotton tees are excellent and the deals section is always worth a look.",
     },
   ];
 
@@ -38,7 +38,7 @@ export default function CommentsList() {
     return [...Array(5)].map((_, index) => (
       <svg
         key={index}
-        className={`w-4 h-4 ${index < rating ? "text-[#C08B84]" : "text-gray-200"} fill-current`}
+        className={`w-4 h-4 ${index < rating ? "text-primary" : "text-gray-200"} fill-current`}
         viewBox="0 0 24 24"
       >
         <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
@@ -76,7 +76,7 @@ export default function CommentsList() {
 
       {/* زر عرض المزيد */}
       <div className="mt-10 text-center">
-        <button className="bg-[#F4F5F7] text-[#C08B84] font-bold px-8 py-3 rounded-xl hover:bg-gray-100 transition-colors text-sm">
+        <button className="bg-[#F4F5F7] text-primary font-bold px-8 py-3 rounded-xl hover:bg-gray-100 transition-colors text-sm">
           View More Comments
         </button>
       </div>

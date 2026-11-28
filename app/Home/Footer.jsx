@@ -174,7 +174,7 @@ export default function Footer() {
                     placeholder={t("footer.emailPlaceholder")}
                     className="w-full bg-transparent text-sm md:text-xs text-gray-800 placeholder:text-gray-400 outline-none"
                   />
-                  <button className="rounded-xl bg-[#C08B84] px-5 py-3 w-32 text-sm md:text-xs font-semibold text-white">
+                  <button className="rounded-xl bg-primary px-5 py-3 w-32 text-sm md:text-xs font-semibold text-white">
                     {t("footer.send")}
                   </button>
                 </div>

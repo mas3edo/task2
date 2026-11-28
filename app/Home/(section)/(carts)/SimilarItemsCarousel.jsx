@@ -2,9 +2,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Icon } from "@iconify/react";
+import { useLanguage } from "../../../i18n/LanguageProvider";
 
 // التعديل هنا: ضفنا = [] عشان لو الداتا مجاتش، يعتبرها مصفوفة فاضية وميضربش
 export default function SimilarItemsCarousel({ products = [] }) {
+  const { t } = useLanguage();
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -13,7 +15,7 @@ export default function SimilarItemsCarousel({ products = [] }) {
   if (!products || products.length === 0) {
     return (
       <div className="text-center py-10 text-gray-400">
-        No similar items found
+        {t("shop.noSimilar")}
       </div>
     );
   }

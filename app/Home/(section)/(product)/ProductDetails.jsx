@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Icon } from "@iconify/react";
+import { useLanguage } from "../../../i18n/LanguageProvider";
 export default function ProductDetails({
   productImages = [],
   price = 0,
@@ -14,6 +15,7 @@ export default function ProductDetails({
   typeOptions = [],
   sizeOptions = [],
 }) {
+  const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(2);
   const [type, setType] = useState(typeOptions[0] ?? "");
   const [size, setSize] = useState(sizeOptions[0] ?? "");
@@ -73,13 +75,20 @@ export default function ProductDetails({
               </div>
 
               <div className="relative aspect-4/5 w-full">
-                <Image
-                  src={activeProduct.src}
-                  alt={activeProduct.name}
-                  fill
-                  priority
-                  className="object-contain p-10"
-                />
+                {productImages.map((img, i) => (
+                  <Image
+                    key={img.key ?? i}
+                    src={img.src}
+                    alt={i === safeIndex ? img.name : ""}
+                    aria-hidden={i !== safeIndex}
+                    fill
+                    priority={i === 2}
+                    className={
+                      "object-contain p-10 transition-opacity duration-500 ease-in-out " +
+                      (i === safeIndex ? "opacity-100" : "opacity-0")
+                    }
+                  />
+                ))}
               </div>
 
               <button
@@ -301,7 +310,7 @@ export default function ProductDetails({
               <div className="relative w-full max-w-xs">
                 {/* 1. الليبل العائم (Type) */}
                 <label className="absolute -top-3 left-6 z-10 bg-white px-2 text-sm font-medium text-gray-600">
-                  Type
+                  {t("shop.type")}
                 </label>
 
                 {/* 2. حاوية الـ Select */}
@@ -339,7 +348,7 @@ export default function ProductDetails({
               <div className="relative w-full max-w-xs">
                 {/* 1. الليبل العائم (size) */}
                 <label className="absolute -top-3 left-6 z-10 bg-white px-2 text-sm font-medium text-gray-600">
-                  Size
+                  {t("shop.size")}
                 </label>
 
                 {/* 2. حاوية الـ Select */}
@@ -377,7 +386,7 @@ export default function ProductDetails({
             </div>
 
             <div className="mt-6">
-              <h2 className="text-lg font-semibold text-zinc-900">Colors</h2>
+              <h2 className="text-lg font-semibold text-zinc-900">{t("shop.colors")}</h2>
               <div className="mt-4 flex items-center gap-4">
                 {productImages.map((p) => {
                   const selected = p.key === activeProduct.key;
@@ -414,9 +423,9 @@ export default function ProductDetails({
 
             <div className="mt-8">
               <div className="flex items-center justify-between text-sm">
-                <span className="font-semibold text-zinc-900">Quantity</span>
+                <span className="font-semibold text-zinc-900">{t("shop.quantity")}</span>
                 <span className="text-zinc-400">
-                  (${price.toFixed(2)} for Piece)
+                  (${price.toFixed(2)} {t("shop.forPiece")})
                 </span>
               </div>
 
@@ -459,7 +468,7 @@ export default function ProductDetails({
                   type="button"
                   className="ml-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-10 text-sm font-semibold text-white shadow-lg shadow-primary/20 hover:bg-primary-deep"
                 >
-                  <span>Add To Cart</span>
+                  <span>{t("shop.addToCart")}</span>
                   <Icon
                     icon="mdi:lock-outline"
                     color={iconColor}

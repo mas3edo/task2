@@ -1,10 +1,13 @@
+"use client";
+
+import { useLanguage } from "../../../i18n/LanguageProvider";
 import ProductDetails from "./ProductDetails";
 
-import red from "../../../images/red.png";
-import blue from "../../../images/blue.png";
-import white from "../../../images/white.png";
-import black from "../../../images/black.png";
-import olive from "../../../images/olive.png";
+import red from "../../../images/man-red.png";
+import blue from "../../../images/man-blue.png";
+import white from "../../../images/man-white.png";
+import black from "../../../images/man-black.png";
+import olive from "../../../images/man-olive.png";
 
 const productImages = [
   {
@@ -12,49 +15,49 @@ const productImages = [
     name: "White",
     src: white,
     swatch: "#E5E7EB",
-    title: "J.VER Man Shirts Solid Long Sleeve Stretch Wrinkle-Free With White",
+    titleKey: "White",
   },
   {
     key: "red",
     name: "Red",
     src: red,
     swatch: "#B91C1C",
-    title: "J.VER Man Shirts Solid Long Sleeve Stretch Wrinkle-Free With Red",
+    titleKey: "Red",
   },
   {
     key: "blue",
     name: "Blue",
     src: blue,
     swatch: "#7AA6D6",
-    title: "J.VER Man Shirts Solid Long Sleeve Stretch Wrinkle-Free With Blue",
+    titleKey: "Blue",
   },
   {
     key: "olive",
     name: "Olive",
     src: olive,
     swatch: "#8B7A3A",
-    title: "J.VER Man Shirts Solid Long Sleeve Stretch Wrinkle-Free With Olive",
+    titleKey: "Olive",
   },
   {
     key: "black",
     name: "Black",
     src: black,
     swatch: "#52525B",
-    title: "J.VER Man Shirts Solid Long Sleeve Stretch Wrinkle-Free With Black",
+    titleKey: "Black",
   },
 ];
 
 export default function ServerClinnt() {
+  const { t } = useLanguage();
+  const images = productImages.map((img) => ({ ...img, title: `${t("shop.titlePrefix")} ${t(`shop.color${img.titleKey}`)}` }));
   return (
     <ProductDetails
-      productImages={productImages}
+      productImages={images}
       price={300}
       oldPrice={360}
-      category="T-shirt"
-      taxNote="This price is exclusive of taxes."
-      description={
-        "Soft, breathable cotton with a bit of stretch, made to keep up with busy kids all day. Easy to wash and keeps its shape."
-      }
+      category={t("shop.categoryTshirt")}
+      taxNote={t("shop.taxNote")}
+      description={t("shop.productDesc")}
       iconColor="#BE968E"
       typeOptions={["Cotton", "Polyester", "Silk"]}
       sizeOptions={["L", "M", "S"]}

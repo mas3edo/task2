@@ -1,35 +1,39 @@
+"use client";
+
 import React from "react";
+import { useLanguage } from "../../i18n/LanguageProvider";
 
 export default function CommentsList() {
+  const { t } = useLanguage();
   // بيانات وهمية مطابقة للصورة
   const comments = [
     {
       id: 1,
       name: "Alex Daewn",
-      date: "4 months ago",
+      date: t("shop.monthsAgo"),
       rating: 4,
-      text: "The fabric is so soft and the sizes fit my kids perfectly. Shipping was faster than expected and the packaging was lovely.",
+      text: t("shop.rev1"),
     },
     {
       id: 2,
       name: "Alex Daewn",
-      date: "4 months ago",
+      date: t("shop.monthsAgo"),
       rating: 5,
-      text: "Bought three outfits for my daughter and she refuses to take them off. Great quality for the price, will order again.",
+      text: t("shop.rev2"),
     },
     {
       id: 3,
       name: "Alex Daewn",
-      date: "4 months ago",
+      date: t("shop.monthsAgo"),
       rating: 5,
-      text: "Customer support helped me swap a size with zero hassle. The clothes wash well and keep their color.",
+      text: t("shop.rev3"),
     },
     {
       id: 4,
       name: "Alex Daewn",
-      date: "4 months ago",
+      date: t("shop.monthsAgo"),
       rating: 5,
-      text: "My go-to store for kids' basics now. The cotton tees are excellent and the deals section is always worth a look.",
+      text: t("shop.rev4"),
     },
   ];
 
@@ -77,7 +81,7 @@ export default function CommentsList() {
       {/* زر عرض المزيد */}
       <div className="mt-10 text-center">
         <button className="bg-[#F4F5F7] text-primary font-bold px-8 py-3 rounded-xl hover:bg-gray-100 transition-colors text-sm">
-          View More Comments
+          {t("shop.viewMoreComments")}
         </button>
       </div>
     </div>

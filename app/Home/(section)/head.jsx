@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "../../i18n/LanguageProvider";
 
 export default function BreadcrumbBar() {
+  const { t } = useLanguage();
   return (
     <div
       aria-label=" Breadcrumb"
@@ -10,7 +14,7 @@ export default function BreadcrumbBar() {
         <ol className="flex items-center gap-2">
           <li>
             <Link href="/Home" className="text-[#020202] text-[14px]">
-              Home
+              {t("nav.home")}
             </Link>
           </li>
           <li aria-hidden="true" className="text-[#020202] text-[14px]">
@@ -18,13 +22,13 @@ export default function BreadcrumbBar() {
           </li>
           <li>
             <Link href="/Home#category" className="text-[#020202] text-[14px]">
-              Our Category
+              {t("nav.category")}
             </Link>
           </li>
           <li aria-hidden="true" className="text-[#020202] text-[14px]">
             &gt;
           </li>
-          <li className="text-[#8A8A8A] text-[14px]">Product Details</li>
+          <li className="text-[#8A8A8A] text-[14px]">{t("common.productDetails")}</li>
         </ol>
       </div>
     </div>

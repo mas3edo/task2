@@ -49,7 +49,7 @@ const productImages = [
 
 export default function ServerClinnt() {
   const { t } = useLanguage();
-  const images = productImages.map((img) => ({ ...img, title: `${t("shop.titlePrefix")} ${t(`shop.color${img.titleKey}`)}` }));
+  const images = productImages.map((img) => ({ ...img, name: t(`shop.color${img.titleKey}`), title: `${t("shop.titlePrefix")} ${t(`shop.color${img.titleKey}`)}` }));
   return (
     <ProductDetails
       productImages={images}
